@@ -1,0 +1,233 @@
+# Manual Test Cases - SauceDemo Application
+
+## Test Case 1: Login with Valid Credentials
+
+**Test Case ID:** TC_LOGIN_001  
+**Feature:** User Authentication  
+**Priority:** High  
+**Automated Coverage:** ✅ Covered in `tests/login.spec.ts`
+
+### Preconditions:
+- User has valid credentials (username: `standard_user`, password: `secret_sauce`)
+- Application is accessible at https://www.saucedemo.com
+
+### Test Steps:
+1. Navigate to https://www.saucedemo.com
+2. Enter username: `standard_user`
+3. Enter password: `secret_sauce`
+4. Click "Login" button
+
+### Expected Results:
+- User is redirected to the Products page
+- Product title "Products" is visible
+- Shopping cart icon is visible
+- Product list is displayed with items
+
+### Actual Results:
+________________
+
+### Pass/Fail:
+________________
+
+---
+
+## Test Case 2: Login with Locked Out User (Negative)
+
+**Test Case ID:** TC_LOGIN_002  
+**Feature:** User Authentication - Negative Scenario  
+**Priority:** High  
+**Automated Coverage:** ✅ Covered in `tests/login.spec.ts`
+
+### Preconditions:
+- Application is accessible at https://www.saucedemo.com
+- User credentials exist but account is locked
+
+### Test Steps:
+1. Navigate to https://www.saucedemo.com
+2. Enter username: `locked_out_user`
+3. Enter password: `secret_sauce`
+4. Click "Login" button
+
+### Expected Results:
+- Login attempt fails
+- Error message displayed: "Epic sadface: Sorry, this user has been locked out."
+- User remains on login page
+- No redirection to Products page
+
+### Actual Results:
+________________
+
+### Pass/Fail:
+________________
+
+---
+
+## Test Case 3: Add Products to Cart and Verify Badge Count
+
+**Test Case ID:** TC_CART_001  
+**Feature:** Shopping Cart - Add Items  
+**Priority:** High  
+**Automated Coverage:** ✅ Covered in `tests/cart.spec.ts`
+
+### Preconditions:
+- User is logged in as `standard_user`
+- User is on the Products page
+- Cart is empty
+
+### Test Steps:
+1. Click "Add to cart" button for "Sauce Labs Backpack"
+2. Click "Add to cart" button for "Sauce Labs Bike Light"
+3. Click "Add to cart" button for "Sauce Labs Bolt T-Shirt"
+4. Observe the shopping cart badge
+
+### Expected Results:
+- Cart badge displays "3"
+- "Add to cart" buttons change to "Remove"
+- Cart icon shows badge with correct count
+
+### Actual Results:
+________________
+
+### Pass/Fail:
+________________
+
+---
+
+## Test Case 4: Checkout with Empty Cart (Negative)
+
+**Test Case ID:** TC_CHECKOUT_001  
+**Feature:** Checkout Flow - Negative Scenario  
+**Priority:** Medium  
+**Automated Coverage:** ✅ Covered in `tests/checkout.spec.ts`
+
+### Preconditions:
+- User is logged in as `standard_user`
+- Cart is empty (no items added)
+
+### Test Steps:
+1. Click on shopping cart icon
+2. Verify cart is empty (no items listed)
+3. Attempt to click "Checkout" button (if enabled)
+
+### Expected Results:
+- Cart page shows no items
+- "Checkout" button is either:
+  - Disabled/grayed out, OR
+  - Clicking it shows an error message
+- User cannot proceed to checkout information page
+- System prevents completing order with empty cart
+
+### Actual Results:
+________________
+
+### Pass/Fail:
+________________
+
+---
+
+## Test Case 5: Complete Checkout Flow with Valid Data
+
+**Test Case ID:** TC_CHECKOUT_002  
+**Feature:** Checkout Flow - Happy Path  
+**Priority:** High  
+**Automated Coverage:** ✅ Covered in `tests/checkout.spec.ts`
+
+### Preconditions:
+- User is logged in as `standard_user`
+- At least one product is added to cart
+- Checkout data available (First Name, Last Name, Postal Code)
+
+### Test Steps:
+1. Add at least one product to cart
+2. Click shopping cart icon
+3. Click "Checkout" button
+4. Enter First Name: `John`
+5. Enter Last Name: `Doe`
+6. Enter Postal Code: `12345`
+7. Click "Continue" button
+8. Verify checkout overview page displays:
+   - Item list with prices
+   - Subtotal (Item total)
+   - Tax
+   - Total price
+9. Verify Total = Subtotal + Tax
+10. Click "Finish" button
+
+### Expected Results:
+- Checkout information page accepts valid data
+- Overview page displays correct item details and prices
+- Total calculation is accurate (Subtotal + Tax = Total)
+- After clicking "Finish", success page is shown
+- Success message: "Thank you for your order!"
+- Order is confirmed
+
+### Actual Results:
+________________
+
+### Pass/Fail:
+________________
+
+---
+
+## Test Case 6: Product Sorting by Price
+
+**Test Case ID:** TC_PRODUCT_001  
+**Feature:** Product List - Sorting  
+**Priority:** Medium  
+**Automated Coverage:** ✅ Covered in `tests/products.spec.ts`
+
+### Preconditions:
+- User is logged in as `standard_user`
+- User is on Products page
+- Product list is visible
+
+### Test Steps:
+1. Locate the sort dropdown (default: "Name (A to Z)")
+2. Click the sort dropdown
+3. Select "Price (low to high)"
+4. Observe product order
+5. Note prices of first and last products
+6. Change sort to "Price (high to low)"
+7. Observe product order again
+
+### Expected Results:
+- When "Price (low to high)" is selected:
+  - Products are sorted in ascending price order
+  - Cheapest product appears first
+- When "Price (high to low)" is selected:
+  - Products are sorted in descending price order
+  - Most expensive product appears first
+- Sort functionality works correctly for all options
+
+### Actual Results:
+________________
+
+### Pass/Fail:
+________________
+
+---
+
+## Summary of Automation Coverage
+
+| Test Case ID | Feature | Automated | Test File |
+|-------------|---------|-----------|-----------|
+| TC_LOGIN_001 | Valid Login | ✅ Yes | `tests/login.spec.ts` |
+| TC_LOGIN_002 | Locked User (Negative) | ✅ Yes | `tests/login.spec.ts` |
+| TC_CART_001 | Add to Cart | ✅ Yes | `tests/cart.spec.ts` |
+| TC_CHECKOUT_001 | Empty Cart (Negative) | ✅ Yes | `tests/checkout.spec.ts` |
+| TC_CHECKOUT_002 | Complete Checkout | ✅ Yes | `tests/checkout.spec.ts` |
+| TC_PRODUCT_001 | Product Sorting | ✅ Yes | `tests/products.spec.ts` |
+
+---
+
+## Additional Notes
+
+**Test Environment:**
+- URL: https://www.saucedemo.com
+- Browser: Chrome/Firefox/Safari
+- Test Data: Located in `data/users.json` and `data/checkout_data.csv`
+
+**Defect Reporting:**
+- Any failures should be documented with screenshots
+- Include browser version and OS details
+- Reference Test Case ID in defect reports
